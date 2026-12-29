@@ -1,0 +1,88 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Tasks</title>
+
+    <link rel="stylesheet" href="{% static 'css/delete.css' %}">
+    <script src="{% static 'js/deleted.js' %}" defer></script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Delete Tasks</h1>
+
+    <form method="POST"
+          action="{% url 'task_delete_list' %}"
+          onsubmit="return confirmDelete();">
+
+        {% csrf_token %}
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th><input type="checkbox" id="selectAll">Select</th>
+                    <th>ID</th>
+                    <th>Task Name</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for task in tasks %}
+
+                <tr>
+                    <td>
+                        <input type="checkbox"
+                               name="selected_tasks"
+                               value="{{ task.id }}"
+                               class="task-checkbox">
+                    </td>
+
+                    <td>{{ task.id }}</td>
+
+                    <td>{{ task.Taskname }}</td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="3">No tasks available.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        <!-- Both buttons -->
+        <div class="button-section">
+
+            <button type="submit" class="delete-btn">
+                Delete Selected
+            </button>
+
+            <a href="{% url 'task_list' %}" class="back-btn">
+                Back to Task List
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</body>
+</html>
