@@ -1,0 +1,399 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #8a8885;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #090909;
+        }
+
+        .card {
+            background: rgb(181, 205, 214);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #243b55;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .done {
+            color: green;
+        }
+
+        .pending {
+            color: orange;
+        }
+
+        .progress {
+            color: blue;
+        }
+
+        .high {
+            color: red;
+        }
+
+        .medium {
+            color: orange;
+        }
+
+        .low {
+            color: green;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            color: gray;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 12px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .table-wrapper {
+                overflow-x: auto;
+            }
+        }
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-form input {
+    width: 200px;
+    padding: 7px;
+    font-size: 13px;
+}
+
+.filter-form select {
+    width: 130px;
+    padding: 7px;
+    font-size: 13px;
+}
+
+
+
+.filter-form a {
+    font-size: 13px;
+    color: #eb6a25;
+    text-decoration: none;
+}
+    
+
+
+/* ==============================
+   COMMON BUTTON STYLE
+============================== */
+
+.create-btn,
+.edit-btn,
+.delete-btn,
+.clear-btn,
+.cancel-btn,
+.cancel,
+.filter-form button,
+.buttons button {
+
+    display: inline-block;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white !important;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 0;
+    box-sizing: border-box;
+}
+
+
+/* ==============================
+   BUTTON COLORS
+============================== */
+
+/* Add Task - Green */
+.create-btn {
+    background-color: #16a34a;
+}
+
+/* Search - Blue */
+.filter-form button,
+.edit-btn,
+.buttons button {
+    background-color: #2563eb;
+}
+
+/* Delete - Red */
+.delete-btn {
+    background-color: #dc2626;
+}
+
+/* Clear - Red */
+.clear-btn {
+    background-color: #dc2626;
+}
+
+/* Cancel - Red */
+.cancel,
+.cancel-btn {
+    background-color: #dc2626;
+}
+
+
+/* ==============================
+   HOVER EFFECTS
+============================== */
+
+.create-btn:hover {
+    background-color: #15803d;
+}
+
+.filter-form button:hover,
+.edit-btn:hover,
+.buttons button:hover {
+    background-color: #1d4ed8;
+}
+
+.delete-btn:hover,
+.clear-btn:hover,
+.cancel:hover,
+.cancel-btn:hover {
+    background-color: #b91c1c;
+}
+
+
+/* ==============================
+   BUTTON ALIGNMENT
+============================== */
+
+.buttons,
+.action-buttons,
+.form-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* Pagination container */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+
+/* Pagination container */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+/* Pagination buttons */
+.page-btn {
+    display: inline-block;
+    padding: 9px 16px;
+    background-color: #16a34a;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Hover color */
+.page-btn:hover {
+    background-color: #15803d;
+}
+
+/* Page number */
+.page-info {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333;
+}
+
+
+.alert {
+    padding: 12px 18px;
+    margin: 15px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Success Message - Green */
+.alert.success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* Info Message - Blue */
+.alert.info {
+    background-color: #dbeafe;
+    color: #1e40af;
+    border: 1px solid #93c5fd;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    margin: 0;
+    font-size: 26px;
+    color: #222;
+}
+
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    margin: 0;
+}
+.dashboard-btn {
+    display: inline-block;
+    background-color: #212121;
+    color: white;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.2;
+    transition: 0.3s;
+}
+
+.dashboard-btn:hover {
+    background-color: #444;
+    color: white;
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.card-header h2 {
+    margin: 0;
+}
